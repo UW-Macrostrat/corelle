@@ -78,7 +78,7 @@ This repository contains several related components:
 
 ### Local development
 
-A recent (>3.6) version of Python is required to run the backend code. A recent
+Python 3.11 or later is required to run the backend code. A recent
 version of Node.js is required to bundle the frontend. The Python module expects
 to use the `postgresql:///plate-rotations` database by default, but this can be
 easily changed using the `CORELLE_DB` environment variable.
@@ -90,6 +90,17 @@ feature datasets. Then `corelle serve` starts the testing API server.
 To build (and continuously watch) the frontend, run `make dev`.
 A backend API server will be started and proxied, so you don't have to run
 `corelle serve`.
+
+### Managing the schema
+
+`corelle init` creates the `corelle` schema. `corelle schema` manages it afterwards, using
+[`macrostrat.schema_management`](https://github.com/UW-Macrostrat/python-libraries/tree/main/schema-management):
+`corelle schema plan` writes the difference between the database and the current schema,
+built in a temporary database on the same server, and `corelle schema apply` applies it.
+`corelle schema sync` updates the functions.
+
+An application that manages its own schema with the same toolkit can include Corelle's
+through `corelle.engine.schema_app.schema_definition()`.
 
 ### Testing
 

@@ -207,11 +207,11 @@ BEGIN
 
   lon_0 := lon_p - twist_angle;
 
-  RETURN format('+proj=ob_tran +o_lon_p=%sr +o_lat_p=%sr +lon_0=%sr ' || extra_params,
-    lon_p + lon_adjustment,
-    lat_p,
-    lon_0
-  );
+  -- Not `format()`: SQL runners can read its placeholders as bind parameters.
+  RETURN '+proj=ob_tran +o_lon_p=' || (lon_p + lon_adjustment)
+    || 'r +o_lat_p=' || lat_p
+    || 'r +lon_0=' || lon_0
+    || 'r ' || extra_params;
 END;
 $$ LANGUAGE plpgsql IMMUTABLE;
 

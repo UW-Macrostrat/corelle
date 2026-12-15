@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.3.0] - 2026-12-15 [_changes_](https://github.com/UW-Macrostrat/corelle/compare/corelle.server-v1.2.0...corelle.server-v1.3.0)
+
+- Require Python 3.11
+- Require `corelle.client` 2.3.0 or newer.
+- Require `corelle.engine` 3.1.0 or newer.
+
 ## [1.2.0] - 2026-12-15
 
 - First version published to PyPI

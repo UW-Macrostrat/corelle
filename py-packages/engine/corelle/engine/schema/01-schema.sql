@@ -39,6 +39,11 @@ IF NOT EXISTS corelle_plate_polygon_geometry_idx
 ON corelle.plate_polygon
 USING gist (geometry);
 
+-- Lets other tables refer to a polygon together with its plate and model
+CREATE UNIQUE INDEX IF NOT EXISTS
+  plate_polygon_unique_idx
+  ON corelle.plate_polygon (id, plate_id, model_id);
+
 CREATE TABLE IF NOT EXISTS corelle.rotation (
   id serial PRIMARY KEY,
   plate_id integer NOT NULL,

@@ -1,5 +1,15 @@
 # Changelog
 
+## [3.1.0] - 2026-12-15 [_changes_](https://github.com/UW-Macrostrat/corelle/compare/corelle.engine-v3.0.2...corelle.engine-v3.1.0)
+
+- The schema is managed with `macrostrat.schema_management`: `corelle schema` plans, applies
+  and syncs changes, and `corelle init` builds through it
+- `corelle.engine.schema_app.schema_definition()` gives the schema as a chunk that other
+  applications can add to theirs
+- Add a unique index on `corelle.plate_polygon (id, plate_id, model_id)`
+- Require Python 3.11
+- Require `corelle.client` 2.3.0 or newer.
+
 ## [3.0.2] - 2026-12-15
 
 - `rotate_point` and `rotate_point_with_plate` return `None` for a plate with no rotation

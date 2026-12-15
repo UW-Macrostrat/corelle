@@ -1,10 +1,7 @@
 from functools import cache
 from os import environ
-from pathlib import Path
 
 from macrostrat.database import Database
-from macrostrat.utils import relative_path
-from sqlalchemy.exc import ProgrammingError
 
 
 def database_url():
@@ -23,13 +20,11 @@ def _database(url):
 
 
 def initialize(db=None, drop=False):
-    db = db or get_database()
-    dn = Path(relative_path(__file__, "schema"))
-    if drop:
-        try:
-            db.run_sql("DROP SCHEMA corelle CASCADE")
-        except ProgrammingError:
-            pass
+    """Create the schema, or what is missing from it."""
+    # Imported here as the toolkit is slow to load, and servers don't need it.
+    from .schema_app import schema_app
 
-    for file in sorted(dn.glob("*.sql")):
-        db.run_sql(file, has_server_binds=False)
+    db = db or get_database()
+    if drop:
+        db.run_sql("DROP SCHEMA IF EXISTS corelle CASCADE", raise_errors=True)
+    schema_app(db).provision()

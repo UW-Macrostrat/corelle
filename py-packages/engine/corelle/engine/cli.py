@@ -28,6 +28,21 @@ def init(drop=False):
     initialize(drop=drop)
 
 
+@cli.command(
+    name="schema",
+    context_settings=dict(ignore_unknown_options=True, help_option_names=[]),
+)
+@argument("args", nargs=-1, type=click.UNPROCESSED)
+def schema(args):
+    """Plan, apply and sync changes to the database schema"""
+    # Passed through: Typer bundles its own Click, so its group can't nest in ours.
+    from macrostrat.schema_management.cli import create_schema_cli
+
+    from .schema_app import schema_app
+
+    create_schema_cli(schema_app)(args=list(args), prog_name="corelle schema")
+
+
 file = click.Path(exists=True, dir_okay=False)
 
 
