@@ -336,8 +336,10 @@ dev = [
     { name = "corelle-client", extra = ["dataframe"] },
     { name = "corelle-engine", extra = ["import", "shell"] },
     { name = "corelle-server" },
-    { name = "macrostrat-package-tools" },
     { name = "pytest" },
+]
+release = [
+    { name = "macrostrat-package-tools" },
 ]
 
 [package.metadata]
@@ -348,9 +350,9 @@ dev = [
     { name = "corelle-client", extras = ["dataframe"], editable = "py-packages/client" },
     { name = "corelle-engine", extras = ["import", "shell"], editable = "py-packages/engine" },
     { name = "corelle-server", editable = "py-packages/server" },
-    { name = "macrostrat-package-tools", specifier = ">=2.3.0,<3" },
     { name = "pytest", specifier = ">=8.3,<10" },
 ]
+release = [{ name = "macrostrat-package-tools", specifier = ">=2.3.0,<3" }]
 
 [[package]]
 name = "corelle-client"

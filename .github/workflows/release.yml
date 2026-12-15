@@ -34,8 +34,8 @@ jobs:
       - name: Install uv
         uses: astral-sh/setup-uv@v6
 
-      - name: Install the project dependencies
-        run: uv sync --locked
+      - name: Install mono
+        run: uv sync --locked --only-group release
 
       - name: Set up git environment
         run: |
@@ -43,10 +43,10 @@ jobs:
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
 
       - name: Report what will be published
-        run: uv run mono publish --dry-run
+        run: uv run --no-sync mono publish --dry-run
 
       - name: Publish and tag releases
-        run: uv run mono publish
+        run: uv run --no-sync mono publish
 
       - name: Push tags to repository
         # Push whatever was tagged, even if a later package failed to publish.

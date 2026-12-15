@@ -18,10 +18,11 @@ dev = [
     "corelle.client[dataframe]",
     "corelle.engine[import,shell]",
     "corelle.server",
-    "macrostrat.package_tools>=2.3.0,<3",
     "pytest>=8.3,<10",
     "black>=26,<27",
 ]
+# Separate, so CI can run `mono` without building Fiona against GDAL.
+release = ["macrostrat.package_tools>=2.3.0,<3"]
 
 [tool.uv]
 package = false
