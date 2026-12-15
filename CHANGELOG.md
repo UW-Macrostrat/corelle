@@ -24,7 +24,9 @@
 - `corelle.client` needs geopandas and pandas only for `rotate_dataframe`; they move to
   the `dataframe` extra
 - `corelle.engine` no longer requires numba, which it never imported
-- `corelle.client` 2.2.0, `corelle.engine` 3.0.1 and `corelle.server` 1.2.0 are
+- `rotate_point` and `rotate_point_with_plate` return `None` for a plate with no rotation
+  at the age asked for, as the `production` branch did, instead of raising an error
+- `corelle.client` 2.2.0, `corelle.engine` 3.0.2 and `corelle.server` 1.2.0 are
   published to PyPI when their versions change on `main`; wheels no longer ship tests
 
 ## [2.2.0] - 2024-01-04
