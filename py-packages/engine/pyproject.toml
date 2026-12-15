@@ -41,7 +41,7 @@ dev = []
 [tool.uv]
 
 [tool.uv.sources]
-"corelle.client" = { path = "../client", editable = true }
+"corelle.client" = { workspace = true }
 
 [tool.uv.build-backend]
 module-name = ["corelle"]
