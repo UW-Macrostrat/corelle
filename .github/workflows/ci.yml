@@ -13,3 +13,20 @@ jobs:
 
       - name: Run tests in a Docker environment
         run: bin/test-docker
+
+  status:
+    name: Release status
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v5
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v6
+
+      - name: Install mono
+        run: uv sync --locked --only-group release
+
+      # Fails if a version moved without a changelog entry or with a stale lockfile.
+      - name: Check the release plan
+        run: uv run --no-sync mono status --check

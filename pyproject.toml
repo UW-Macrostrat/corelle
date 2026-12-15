@@ -21,10 +21,17 @@ dev = [
     "pytest>=8.3,<10",
     "black>=26,<27",
 ]
+# Separate, so CI can run `mono` without building Fiona against GDAL.
+release = ["macrostrat.package_tools>=2.3.0,<3"]
 
 [tool.uv]
 package = false
 default-groups = "all"
+
+[tool.mono]
+# The server accepts any engine 3.x, so an engine release doesn't need a server one.
+update-internal-dependencies = "none"
+repository = "https://github.com/UW-Macrostrat/corelle"
 
 [tool.uv.workspace]
 members = ["py-packages/*"]

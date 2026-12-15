@@ -1,6 +1,7 @@
 name: Publish Python packages
 
-# Publishes each package whose version is not yet on PyPI.
+# Publishes and tags each package whose version is not yet on PyPI.
+# Versions are set before the merge, by `mono version`.
 
 concurrency:
   group: release
@@ -22,27 +23,32 @@ jobs:
     # PyPI trusted publishing is configured against this environment.
     environment: pypi
     permissions:
-      contents: read
+      contents: write
       id-token: write
     steps:
       - name: Check out repository
         uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
 
       - name: Install uv
         uses: astral-sh/setup-uv@v6
 
-      - name: Build packages
-        run: |
-          for pkg in client engine server; do
-            uv build --out-dir dist "py-packages/$pkg"
-          done
+      - name: Install mono
+        run: uv sync --locked --only-group release
 
-      - name: Publish versions not yet on PyPI
-        # Each package separately, so one without a publisher doesn't block the rest.
+      - name: Set up git environment
         run: |
-          status=0
-          for pkg in client engine server; do
-            uv publish --trusted-publishing always \
-              --check-url https://pypi.org/simple/ dist/corelle_${pkg}-* || status=1
-          done
-          exit $status
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+
+      - name: Report what will be published
+        run: uv run --no-sync mono publish --dry-run
+
+      - name: Publish and tag releases
+        run: uv run --no-sync mono publish
+
+      - name: Push tags to repository
+        # Push whatever was tagged, even if a later package failed to publish.
+        if: always()
+        run: git push --tags

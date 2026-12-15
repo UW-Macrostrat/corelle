@@ -98,6 +98,14 @@ GPlates-compatible rotation handling, and to ensure that rotation APIs perform
 correctly and performantly in both Python and PostGIS. To run the test suite,
 run `make test-docker` in the application directory.
 
+### Releasing the Python packages
+
+`corelle.client`, `corelle.engine` and `corelle.server` are versioned separately with
+`mono`, from [`macrostrat.package_tools`](https://pypi.org/project/macrostrat.package_tools/).
+Record each change with `uv run mono changeset`, and apply them with `uv run mono version`.
+Merging to `main` publishes the packages whose versions changed and tags each one, such as
+`corelle.engine-v3.0.2`. `uv run mono status` shows what a merge would publish.
+
 ### Running the web app with Docker
 
 Install Docker and run `docker-compose up --build` in the root directory.
