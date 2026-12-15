@@ -26,10 +26,13 @@ dev = [
 package = false
 default-groups = "all"
 
+[tool.uv.workspace]
+members = ["py-packages/*"]
+
 [tool.uv.sources]
-"corelle.client" = { path = "./py-packages/client", editable = true }
-"corelle.engine" = { path = "./py-packages/engine", editable = true }
-"corelle.server" = { path = "./py-packages/server", editable = true }
+"corelle.client" = { workspace = true }
+"corelle.engine" = { workspace = true }
+"corelle.server" = { workspace = true }
 
 [build-system]
 requires = ["uv_build>=0.9.21,<0.10.0"]

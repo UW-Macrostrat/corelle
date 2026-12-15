@@ -14,6 +14,14 @@ resolution-markers = [
     "python_full_version < '3.11'",
 ]
 
+[manifest]
+members = [
+    "corelle",
+    "corelle-client",
+    "corelle-engine",
+    "corelle-server",
+]
+
 [[package]]
 name = "aiofiles"
 version = "25.1.0"

@@ -27,8 +27,8 @@ dependencies = [
 [tool.uv]
 
 [tool.uv.sources]
-"corelle.client" = { path = "../client", editable = true }
-"corelle.engine" = { path = "../engine", editable = true }
+"corelle.client" = { workspace = true }
+"corelle.engine" = { workspace = true }
 
 [tool.uv.build-backend]
 module-name = ["corelle"]
