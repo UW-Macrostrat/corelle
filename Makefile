@@ -33,7 +33,7 @@ dev:
 # Outdated functions
 
 update_functions:
-	cat py-packages/engine/corelle/engine/schema/*-functions.sql | psql plate-rotations
+	uv run corelle schema sync
 
 baseurl := https://raw.githubusercontent.com/martynafford/natural-earth-geojson/master
 

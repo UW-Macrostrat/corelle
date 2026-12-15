@@ -5,3 +5,4 @@
 .venv
 .idea
 dist
+*.plan.sql

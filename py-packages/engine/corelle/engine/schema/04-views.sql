@@ -1,5 +1,4 @@
-DROP MATERIALIZED VIEW IF EXISTS corelle.plate_polygon_cache;
-CREATE MATERIALIZED VIEW corelle.plate_polygon_cache AS
+CREATE MATERIALIZED VIEW IF NOT EXISTS corelle.plate_polygon_cache AS
 WITH a AS (
 -- Basic query for plate polygons
 SELECT
