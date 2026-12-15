@@ -14,12 +14,14 @@ classifiers = [
     "Programming Language :: Python :: 3.14",
 ]
 dependencies = [
-    "geopandas>=1.1.0,<2",
     "numpy>=2.0.0,<3",
     "numpy-quaternion>=2024.0.13,<2025.0.0",
-    "pandas>=2.0.0,<4",
     "shapely>=2.1.2,<3",
 ]
+
+[project.optional-dependencies]
+# Only `rotate_dataframe` needs these; servers use the quaternion math alone.
+dataframe = ["geopandas>=1.1.0,<2", "pandas>=2.0.0,<4"]
 
 [dependency-groups]
 dev = []
