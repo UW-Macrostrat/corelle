@@ -331,7 +331,7 @@ release = [{ name = "macrostrat-package-tools", specifier = ">=2.3.0,<3" }]
 
 [[package]]
 name = "corelle-client"
-version = "2.2.0"
+version = "2.3.0"
 source = { editable = "py-packages/client" }
 dependencies = [
     { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
@@ -361,7 +361,7 @@ dev = []
 
 [[package]]
 name = "corelle-engine"
-version = "3.0.2"
+version = "3.1.0"
 source = { editable = "py-packages/engine" }
 dependencies = [
     { name = "click" },
@@ -413,7 +413,7 @@ dev = []
 
 [[package]]
 name = "corelle-server"
-version = "1.2.0"
+version = "1.3.0"
 source = { editable = "py-packages/server" }
 dependencies = [
     { name = "corelle-client" },

@@ -1,6 +1,6 @@
 [project]
 name = "corelle.server"
-version = "1.2.0"
+version = "1.3.0"
 description = "An API server application for the Corelle plate-rotation system"
 authors = [{ name = "Daven Quinn", email = "dev@davenquinn.com" }]
 requires-python = ">=3.11,<3.15"
@@ -15,9 +15,9 @@ classifiers = [
 dependencies = [
     "Flask>=3.1,<4",
     "Flask-RESTful>=0.3.10,<0.4",
-    "corelle.client>=2.2,<3",
+    "corelle.client>=2.3.0,<3",
     # A standalone install also loads models and features.
-    "corelle.engine[import]>=3,<4",
+    "corelle.engine[import]>=3.1.0,<4",
     "numpy>=2.0.0,<3",
     "python-dotenv>=1.2.2,<2",
     "simplejson>=3.17.6,<5",
