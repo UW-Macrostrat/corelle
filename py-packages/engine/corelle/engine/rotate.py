@@ -152,17 +152,21 @@ def rotate_point(conn, point, model, time):
     if plate_id is None:
         return None
     q = get_rotation(conn, model, plate_id, time)
+    if q is None:
+        return None
     v0 = sph2cart(*point)
     v1 = Q.rotate_vectors(q, v0)
     return cart2sph(v1)
 
 
 def rotate_point_with_plate(conn, point, model, time):
-    """The rotated point and its plate ID, or None for a point on no plate."""
+    """The rotated point and its plate ID, or None if its plate has no rotation then."""
     plate_id = get_plate_id(conn, point, model, time)
     if plate_id is None:
         return None
     q = get_rotation(conn, model, plate_id, time)
+    if q is None:
+        return None
     v1 = Q.rotate_vectors(q, sph2cart(*point))
     return cart2sph(v1), plate_id
 

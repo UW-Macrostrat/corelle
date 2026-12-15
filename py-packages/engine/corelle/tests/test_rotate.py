@@ -10,7 +10,7 @@ from corelle.math import (
     euler_equal,
 )
 
-from corelle.engine.rotate import rotate_point
+from corelle.engine.rotate import get_plate_id, rotate_point, rotate_point_with_plate
 
 equal = N.allclose
 
@@ -89,3 +89,11 @@ def test_rotate_now(conn):
     point = [90, -50]
     new_point = rotate_point(conn, point, "Seton2012", 0)
     assert N.allclose(point, new_point)
+
+
+def test_rotate_plate_with_no_rotation(conn):
+    """Seton2012's plates have polygons at 400 Ma, but no rotations."""
+    point = [-89.4, 43.07]
+    assert get_plate_id(conn, point, "Seton2012", 400) == 101
+    assert rotate_point(conn, point, "Seton2012", 400) is None
+    assert rotate_point_with_plate(conn, point, "Seton2012", 400) is None
