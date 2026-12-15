@@ -1,33 +1,9 @@
 # Changelog
 
-## [Unreleased]
-
-- Run each query on a pooled connection with pre-ping, so a dropped connection no
-  longer breaks every later request
-- `/api/point` returns `properties.plate_id` again, as the `production` branch did
-- Flask 3 and Werkzeug 3; query arguments are read from the URL only
-- Allow Python 3.13 and 3.14; upgrade dependencies; cap SQLAlchemy below 2.1
-- Repair `uv.lock`, which was written for an unnamed root package
-- `import-features --overwrite` replaces the dataset instead of appending to it
-- Importing `corelle.engine` no longer reads a `.env` or silences warnings; the server
-  does both
-- `import-starter-data` works on a fresh database: one plate row per plate ID, and bulk
-  inserts in chunks under psycopg's parameter limit
-- **Breaking (`corelle.engine`):** rotation, cache and import functions take a SQLAlchemy
-  connection as their first argument, so other applications can call them on their own
-  database
-- Importing `corelle.engine` no longer needs a database: tables are not reflected at
-  import, and `CORELLE_DB` is read on first use via `get_database()`
-- The server opens one pooled connection per request and closes it at teardown; each CLI
-  command runs in one transaction
-- Fiona, PyYAML and wget move to the `import` extra, and IPython to `shell`
-- `corelle.client` needs geopandas and pandas only for `rotate_dataframe`; they move to
-  the `dataframe` extra
-- `corelle.engine` no longer requires numba, which it never imported
-- `rotate_point` and `rotate_point_with_plate` return `None` for a plate with no rotation
-  at the age asked for, as the `production` branch did, instead of raising an error
-- `corelle.client` 2.2.0, `corelle.engine` 3.0.2 and `corelle.server` 1.2.0 are
-  published to PyPI when their versions change on `main`; wheels no longer ship tests
+Each Python package now has its own changelog:
+[`corelle.client`](py-packages/client/CHANGELOG.md),
+[`corelle.engine`](py-packages/engine/CHANGELOG.md) and
+[`corelle.server`](py-packages/server/CHANGELOG.md). Earlier changes are below.
 
 ## [2.2.0] - 2024-01-04
 
