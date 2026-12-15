@@ -21,7 +21,10 @@
 - The server opens one pooled connection per request and closes it at teardown; each CLI
   command runs in one transaction
 - Fiona, PyYAML and wget move to the `import` extra, and IPython to `shell`
-- `corelle.client` 2.2.0, `corelle.engine` 3.0.0 and `corelle.server` 1.2.0 are
+- `corelle.client` needs geopandas and pandas only for `rotate_dataframe`; they move to
+  the `dataframe` extra
+- `corelle.engine` no longer requires numba, which it never imported
+- `corelle.client` 2.2.0, `corelle.engine` 3.0.1 and `corelle.server` 1.2.0 are
   published to PyPI when their versions change on `main`; wheels no longer ship tests
 
 ## [2.2.0] - 2024-01-04

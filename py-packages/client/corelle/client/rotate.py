@@ -10,7 +10,6 @@ import numpy as N
 import quaternion as Q
 from shapely.ops import transform
 from shapely.geometry import shape
-from pandas import DataFrame
 
 from corelle.math import cart2sph, sph2cart
 
@@ -46,6 +45,8 @@ def rotate_features(
 def rotate_dataframe(df, rotations, time=None):
     """Rotate a GeoPandas GeoDataFrame. This function expects a
     quaternion and geometry column."""
+    # Optional: installed by the `dataframe` extra.
+    from pandas import DataFrame
 
     def rotate_row(row):
         # This bit actually does the rotation
