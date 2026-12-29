@@ -18,8 +18,8 @@ fi
 
 POSTGRES_IMAGE=${POSTGRES_IMAGE:-postgis/postgis:14-3.3}
 
-# Remove pre-existing containers if they exist
-docker rm -f corelle-db || true
+# Remove pre-existing containers and their anonymous data volumes
+docker rm -fv corelle-db || true
 
 # Build the image using buildkit
 export DOCKER_BUILDKIT=1
@@ -54,4 +54,4 @@ docker run $TTY_FLAG --rm --link corelle-db:database corelle /services/main/bin/
 
 # Stop the database
 docker stop corelle-db
-docker rm corelle-db
+docker rm -v corelle-db
