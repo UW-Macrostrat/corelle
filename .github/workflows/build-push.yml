@@ -13,14 +13,18 @@ on:
 jobs:
   build-api-image:
     uses: UW-Macrostrat/build-push/.github/workflows/build-push.yaml@main
-    secrets: inherit
+    secrets:
+      # Without a password the image is built but not pushed
+      password: ${{ github.event_name != 'pull_request' && secrets.HARBOR_CLI_SECRET || '' }}
     with:
       context: .
       image: "hub.opensciencegrid.org/macrostrat/corelle-api"
 
   build-frontend-image:
     uses: UW-Macrostrat/build-push/.github/workflows/build-push.yaml@main
-    secrets: inherit
+    secrets:
+      # Without a password the image is built but not pushed
+      password: ${{ github.event_name != 'pull_request' && secrets.HARBOR_CLI_SECRET || '' }}
     with:
       context: ./frontend
       file: ./frontend/Dockerfile
